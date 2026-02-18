@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exemplo Web Component</title>
+</head>
+<body>
+
+  <!-- Usando o componente -->
+  <button-custom titulo="Olá Mundo">
+    Esse é o conteúdo do meu card!
+  </button-custom>
+
+  <script>
+    class MeuCard extends HTMLElement {
+      constructor() {
+        super();
+
+        // Cria Shadow DOM
+        const shadow = this.attachShadow({ mode: 'open' });
+
+        // Cria estrutura interna
+        const container = document.createElement('div');
+        container.innerHTML = `
+          <style>
+            .card {
+              border: 1px solid #ccc;
+              border-radius: 8px;
+              padding: 16px;
+              box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+              font-family: Arial, sans-serif;
+            }
+            h2 {
+              margin-top: 0;
+              font-size: 20px;
+            }
+          </style>
+          <div class="card">
+            <h2>${this.getAttribute('titulo')}</h2>
+            <slot></slot>
+          </div>
+        `;
+
+        shadow.appendChild(container);
+      }
+    }
+
+    // Define o custom element
+    customElements.define('button-custom', MeuCard);
+  </script>
+
+</body>
+</html>
